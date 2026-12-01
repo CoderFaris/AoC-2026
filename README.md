@@ -1,0 +1,10 @@
+# AoC 2026
+
+These are solutions to AoC problems from day 1 until day ? (In TypeScript, a friend chose the programming language not me I swear :D)
+
+Solutions are not AI generated (and I advise you not to use AI in solving these puzzles either)
+
+As Eric Wastl said: "If you send a friend to the gym on your behalf, would you expect to get stronger?"
+
+
+
