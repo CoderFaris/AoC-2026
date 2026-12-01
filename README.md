@@ -1,6 +1,6 @@
 # AoC 2026
 
-These are solutions to AoC problems from day 1 until day ? (In TypeScript, a friend chose the programming language not me I swear :D)
+These are solutions to [AoC](https://adventofcode.com/2026) 2026 problems from day 1 until day ? (In TypeScript, a friend chose the programming language not me I swear :D)
 
 Solutions are not AI generated (and I advise you not to use AI in solving these puzzles either)
 
