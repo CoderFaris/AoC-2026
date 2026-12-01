@@ -4,7 +4,7 @@ These are solutions to [AoC](https://adventofcode.com/2026) 2026 problems from d
 
 Solutions are not AI generated (and I advise you not to use AI in solving these puzzles either)
 
-As Eric Wastl said: "If you send a friend to the gym on your behalf, would you expect to get stronger?"
+As Eric Wastl (creator of AoC) said: "If you send a friend to the gym on your behalf, would you expect to get stronger?"
 
 
 
