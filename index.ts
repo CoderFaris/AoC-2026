@@ -57,4 +57,28 @@ function day2_rearrange(original: string, arr: string[]=["r", "v", "b", "g", "y"
     return new_string;
 }
 
-day2();
+function day3() {
+    const content: string = fs.readFileSync("day3/input.txt", "utf-8");
+    const lines: string[] = content.split(/\r?\n/);
+    let count = 0;
+    for(let i=0; i<lines.length; i++) {
+        for(let j=0; j<lines[i]!.length; j++) {
+            // from this hash we start the search
+            if (lines[i]![j] == "#") {
+                // we find another in the row
+                for(let k=j+1; k<lines.length; k++) {
+                    if (lines[i]![k] == "#") {
+                        // from this point we need to find 2 more hashes that are directly below j and k (jk)
+                        if(i+(k-j) < lines.length && lines[i+(k-j)]![j] == "#" && lines[i+(k-j)]![k] == "#") {
+                            count++;
+                        }
+                    }
+                }   
+            }
+        }
+    }
+
+    console.log(count);
+}
+
+day3();
