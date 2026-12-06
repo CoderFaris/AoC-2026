@@ -151,4 +151,60 @@ function day5() {
 
 }
 
-day5();
+function day6_build_graph(lines: string[]) {
+    const graph = new Map<string, Set<string>>();
+    const addEdge = (a: string, b: string) => {
+        if (!graph.has(a)) graph.set(a, new Set());
+        if (!graph.has(b)) graph.set(b, new Set());
+        graph.get(a)!.add(b);
+        graph.get(b)!.add(a);
+    };
+
+    for (const line of lines) {
+        if (!line.trim()) continue;              
+        const [node, rest] = line.split('-');
+        if (!rest) { if (!graph.has(node!)) graph.set(node!, new Set()); continue; }
+        for (const other of rest.split(',')) addEdge(node!.trim(), other.trim());
+    }
+    return graph;
+
+}
+
+function day6_eccentricity(graph: Map<string, Set<string>>, start: string) {
+    const dist = new Map([[start, 0]]);
+    const queue = [start];
+    let max = 0;
+    for (let i = 0; i < queue.length; i++) {
+        const cur = queue[i]!;
+        for (const nb of graph.get(cur)!) {
+            if (!dist.has(nb)) {
+                const d = dist.get(cur)! + 1;
+                dist.set(nb, d);
+                max = Math.max(max, d);
+                queue.push(nb);
+            }
+        }
+    }
+    return max;
+}
+
+function day6_graphcenter(graph: Map<string, Set<string>>) {
+    let best = '', bestEcc = Infinity;
+    for (const node of graph.keys()) {
+        const e = day6_eccentricity(graph, node);
+        if (e < bestEcc) { bestEcc = e; best = node; }
+    }
+    return best;
+}
+
+function day6() {
+    const content: string = fs.readFileSync("day6/input.txt", "utf-8");
+    const lines: string[] = content.split(/\r?\n/);
+    
+    let graph = day6_build_graph(lines);
+    let best = day6_graphcenter(graph);
+    console.log(best);
+    
+}
+
+day6();
