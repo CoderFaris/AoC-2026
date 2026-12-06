@@ -81,4 +81,74 @@ function day3() {
     console.log(count);
 }
 
-day3();
+function day5_apply(idx: number, n: number, from: string="1", to: string="9") {
+    switch (idx) {
+        case 0: // // [bksp]
+            n = Math.trunc(n / 10);
+            break;
+        case 1: // [0->3]
+            n = Number(n.toString().replaceAll("0", "3"));
+            break;
+        case 2: // [*6]
+            n *= 6;
+            break;
+        case 3: // [7]
+            n == 0 ? n = 7 : n = n * 10 + 7;
+            break;
+        case 4: // [oct]
+            n = Number(n.toString(8));
+            break;
+        case 5: // [*8]
+            n *= 8;
+            break;
+        case 6: // [1]
+            n == 0 ? n = 1 : n = n * 10 + 1;
+            break;
+        case 7: // [1->9]
+            n = Number(n.toString().replaceAll("1", "9"));
+            break;
+        case 8: // [/2]
+            n = Math.floor(n / 2);
+            break;
+            
+    }
+    return n;
+
+}
+
+function day5_collect(n: number, depth: number, keys: string[], maxDepth: number, seen: Set<number>): void {
+    
+
+    if (n > 9999) return;      
+    if (seen.has(n)) return; 
+
+    seen.add(n);
+
+    for (let i = 0; i < keys.length; i++) {
+        const next = day5_apply(i, n);
+        day5_collect(next, depth + 1, keys, maxDepth, seen);
+    }
+}
+
+function day5_sum(start: number, keys: string[], maxDepth = 3): number {
+    const seen = new Set<number>();
+    day5_collect(start, 0, keys, maxDepth, seen);
+
+    let sum = 0;
+    for (const v of seen) sum += v;
+    return sum;
+}
+
+
+
+function day5() {
+    const content: string = fs.readFileSync("day5/input.txt", "utf-8");
+    const keys = content.split(/\[([^[\]]*)\]/).filter((s)=>s != ' ').filter((s) => s != '');
+    console.log(keys);
+    let s = 0;
+    s = day5_sum(0, keys);
+    console.log(s);
+
+}
+
+day5();
