@@ -207,4 +207,52 @@ function day6() {
     
 }
 
-day6();
+function day7_recurse(key: string, map: Map<string, [[number, number] | [string, string] | undefined, string | undefined | [string, string]]>) {
+    if (map.get(key)![1] == null || map.get(key)![1] == undefined) {
+        return [map.get(key)![0]![0]!, map.get(key)![0]![1]];
+    }
+
+    if (typeof map.get(key)![1]! === 'string') {
+        //@ts-ignore
+        let coord = day7_recurse(map.get(key)![1], map);
+        let orig_coord = map.get(key)![0]!;
+       map.set(key, [[Number(coord![0])+Number(orig_coord[0]), Number(coord![1])+Number(orig_coord[1])], undefined]);
+        
+    } else if(Array.isArray(map.get(key)![1]!)) {
+        let first = day7_recurse(map.get(key)![1]![0], map);
+        let second = day7_recurse(map.get(key)![1]![1], map);
+        map.set(key, [[(Number(first![0])+Number(second![0]))/2, (Number(first![1])+Number(second![1]))/2], undefined]);
+    }
+
+    return [map.get(key)![0]![0]!, map.get(key)![0]![1]];
+}
+
+// second part basically needs to be solved like system of vector equations
+function day7() {
+    const content: string = fs.readFileSync("day7/input.txt", "utf-8");
+    const lines: string[] = content.split(/\r?\n/);
+    const hMap: Map<string, [[number, number] | [string, string] | undefined, string | undefined | [string, string]]> = new Map();
+    for(const line of lines) {
+        const information = line.split(" ");
+        // if it's a coordinate that is already determined
+        if (information.includes('at')) {
+            let coordinate = information[3]?.split(',');
+            hMap.set(information[0]!, [[Number(coordinate![0]!), Number(coordinate![1]!)], undefined]);
+        }
+        else if(information.includes('from')) {
+            let coordinate = information[2]?.split(',');
+            hMap.set(information[0]!, [[coordinate![0]!, coordinate![1]!], information[4]!])
+        } else if(information.includes('between')) {
+            hMap.set(information[0]!, [undefined, [information[3]!, information[5]!]]);
+        }
+    }
+
+    for(const key of hMap.keys()) {
+        if (key == 'SHOVEL') {
+            let coords = day7_recurse('SHOVEL', hMap);
+            console.log(coords);
+        }
+    }
+}
+
+day7();
