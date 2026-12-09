@@ -255,4 +255,37 @@ function day7() {
     }
 }
 
-day7();
+function day8_reverse(s: string) {
+    return s.split("").reverse().join("");
+}
+
+function day8() {
+    const content: string = fs.readFileSync("day8/input.txt", "utf-8");
+    const lines: string[] = content.split(/\r?\n/);
+    let seed, start, len;
+    for(const line of lines) {
+        let l = line.split(' ');
+        console.log(l);
+        if(l.includes("Seed:")) {
+            seed = l[1];
+        } else if(l.includes("start:")) {
+            start = l[2];
+        } else if(l.includes("length:")) {
+            len = l[2];
+        }
+    }
+    // gauss sum formula for part 2 (going backwards essentially and using groups) ?
+    let letterIdx = 0;
+    let i = 1;
+    while(seed!.length < Number(start) +  Number(len)-1) {
+        let tmp = seed?.substring(letterIdx, i+letterIdx);
+        letterIdx++;
+        seed += day8_reverse(tmp!);
+        console.log(seed!.length);
+        i++;
+    }
+    console.log(Number(start)-1, Number(start) +  Number(len)-1);
+    console.log(seed?.substring(Number(start)-1, Number(start) +  Number(len)-1));
+}
+
+day8();
