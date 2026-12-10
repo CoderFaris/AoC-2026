@@ -288,4 +288,71 @@ function day8() {
     console.log(seed?.substring(Number(start)-1, Number(start) +  Number(len)-1));
 }
 
-day8();
+
+// ================ DAY 10 =====================
+
+function parse_maps(input: string): Grid[] {
+    return input
+        .trim()
+        .split(/\r?\n\s*\r?\n/)                         
+        .map(block => block.split(/\r?\n/).map(line => [...line]));
+}
+
+type Grid = string[][];
+
+const DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+function grid_solver(grid: Grid, startR: number, startC: number): number {
+    const rows = grid.length;
+    const cols = grid[0]!.length;
+
+    const visited: boolean[][] = grid.map(line => line.map(() => false));
+    const queue: [number, number, number][] = [[startR, startC, 0]];
+    visited[startR]![startC] = true;
+
+    let head = 0;
+    while (head < queue.length) {
+        const [r, c, steps] = queue[head++]!;
+
+        if (grid[r]![c] === "S") return steps;
+
+        for (const [dr, dc] of DIRS) {
+            const nr = r + dr!;
+            const nc = c + dc!;
+
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
+            if (grid[nr]![nc] === "#") continue;                          
+            if (visited[nr]![nc]) continue;                            
+
+            visited[nr]![nc] = true;
+            queue.push([nr, nc, steps + 1]);
+        }
+    }
+    return -1;
+}
+
+
+function day10() {
+    const content = fs.readFileSync("day10/input.txt").toString();
+    let gridCount = 0;
+    let s = 0;
+    let p = 1;
+    for(const grid of parse_maps(content)) {
+        for(let r=0; r<grid.length; r++) {
+            for(let c=0; c<grid[r].length; c++) {
+                if(grid[r][c] == "@") {
+                    if (gridCount == 4 || gridCount == 16 || gridCount == 21 || gridCount == 24) {
+                        p *= s;
+                        s = 0;          
+                    }
+                    s += grid_solver(grid, r, c);
+                    gridCount++;
+                }
+            }
+        }
+    }
+    p *= s;
+    console.log(p);
+}
+
+day10();
