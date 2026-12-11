@@ -355,4 +355,52 @@ function day10() {
     console.log(p);
 }
 
-day10();
+
+function day11() {
+    const content = fs.readFileSync("day11/example.txt", "utf-8");
+    const lines: string[] = content.split(/\r?\n/);
+    let acc = 0, prev = 0;
+    let cnt = 0;
+    // part 2 requires looking at ranges, this is not an optimal solution for part 2
+    while(acc < 1000) {
+        prev = acc;
+        for(const line of lines) {
+            let cond = false;
+            const information = line.split(' ');
+            if (information.includes('if')) {
+                switch(information[7]) {
+                    case '<':
+                        if(acc < Number(information[8]))
+                            cond = true;
+                        break;
+                    case '>':
+                        if(acc > Number(information[8]))
+                            cond = true;
+                        break;
+
+                }
+            } else {
+                cond = true;
+            }
+            if(cond) {
+                switch(information[3]) {
+                    case '+':
+                        acc += Number(information[4]);
+                        break;
+                    case '-':
+                        information[4] == "acc" ? acc = Number(information[2]) - acc : acc -= Number(information[4]);
+                        break;
+                }
+
+            }
+        }
+        if(acc == 2026) {
+            cnt+=1;
+        }
+        acc = prev + 1;
+    }
+    
+    console.log(cnt);
+}
+
+day11();
